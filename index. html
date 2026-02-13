@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aslı 💖 Daniyel</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif;}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:
+  linear-gradient(rgba(0,0,0,0.4),rgba(0,0,0,0.4)),
+  url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1974&auto=format&fit=crop");
+  background-size:cover;
+  background-position:center;
+  overflow:hidden;
+  text-align:center;
+  color:white;
+  transition:1s;
+}
+
+.dark{
+  background:
+  linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.7)),
+  url("https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?q=80&w=1974&auto=format&fit=crop");
+  background-size:cover;
+}
+
+.container{
+  background:rgba(255,255,255,0.15);
+  padding:30px;
+  border-radius:25px;
+  backdrop-filter:blur(15px);
+  box-shadow:0 0 40px rgba(0,0,0,0.6);
+  max-width:400px;
+}
+
+.hidden{display:none;}
+
+button{
+  padding:10px 18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  margin:5px;
+  transition:0.3s;
+}
+button:hover{transform:scale(1.1);}
+
+.yes{background:white;color:#ff4e8a;}
+.no{background:#333;color:white;}
+
+.poem{margin-top:15px;font-style:italic;font-size:15px;min-height:80px;opacity:0;transition:1s;}
+
+.bigHeart{
+  position:absolute;
+  font-size:80px;
+  animation:pop 1s ease-out forwards;
+  pointer-events:none;
+}
+@keyframes pop{
+  0%{transform:scale(0);opacity:1;}
+  100%{transform:scale(1.5);opacity:0;}
+}
+
+.heart{
+  position:absolute;
+  animation:float 6s linear infinite;
+  pointer-events:none;
+}
+@keyframes float{
+  0%{transform:translateY(100vh); opacity:1;}
+  100%{transform:translateY(-10vh); opacity:0;}
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+  100%{transform:scale(1);}
+}
+
+#editScreen{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  opacity:0;
+  pointer-events:none;
+  transition:1s;
+  z-index:10;
+}
+
+.finalText{
+  margin-top:20px;
+  font-size:26px;
+  animation:pulse 1s infinite;
+}
+</style>
+</head>
+
+<body onclick="kalpPatlat(event)">
+
+<div class="container" id="login">
+  <h2>💌 Gizli Aşk Sitesi</h2>
+  <p>Şifreyi gir 💖</p>
+  <input type="password" id="password" placeholder="Şifre">
+  <br><br>
+  <button onclick="kontrol()">Giriş Yap</button>
+</div>
+
+<div class="container hidden" id="site">
+
+<h1>Aslı 💖 Daniyel</h1>
+<p id="sayac"></p>
+
+<button onclick="siirYaz()">📜 Şiir</button>
+<button onclick="geceModu()">🌙 Gece</button>
+<button onclick="mektupGoster()">💌 Aşk Mektubu</button>
+
+<p id="romantikSoz"></p>
+<p class="poem" id="siir"></p>
+<p class="poem" id="mektup"></p>
+
+<p>Beni seviyor musun? 😏</p>
+<button class="yes" onclick="sevgi()">Evet 💖</button>
+<button class="no" onmouseover="kac(this)">Hayır 😅</button>
+
+</div>
+
+<div id="editScreen"></div>
+
+<script>
+
+function kontrol(){
+  const sifre="EFULİM";
+  if(document.getElementById("password").value===sifre){
+    login.classList.add("hidden");
+    site.classList.remove("hidden");
+    romantikMesaj();
+    nabizEkle();
+  }else alert("Yanlış şifre 😅");
+}
+
+function geceModu(){document.body.classList.toggle("dark");}
+
+function sevgi(){
+  romantikFinal();
+}
+
+const romantikYazilar=[
+  "Sen hayatıma gelen en güzel mucizesin 💖",
+  "Kalbim sadece senin için atıyor 💓",
+  "Gözlerin benim huzurum 🌙",
+  "Ellerini tuttuğum sürece her şey tamam 🤍",
+  "Sen benim sonsuzum oldun 💍"
+];
+
+let index=0;
+
+function romantikFinal(){
+  const ekran=document.getElementById("editScreen");
+  ekran.style.opacity="1";
+  ekran.style.pointerEvents="auto";
+  ekran.innerHTML="<div class='finalText' id='finalText'></div>";
+  yazdir();
+}
+
+function yazdir(){
+  if(index<romantikYazilar.length){
+    document.getElementById("finalText").innerHTML=romantikYazilar[index];
+    index++;
+    setTimeout(yazdir,3000);
+  }else{
+    document.getElementById("finalText").innerHTML="💍 Sonsuza kadar 💖";
+  }
+}
+
+function kac(btn){
+  btn.style.position="absolute";
+  btn.style.left=Math.random()*80+"vw";
+  btn.style.top=Math.random()*80+"vh";
+}
+
+function kalpPatlat(e){
+  const kalp=document.createElement("div");
+  kalp.className="bigHeart";
+  kalp.innerHTML="💖";
+  kalp.style.left=e.clientX-40+"px";
+  kalp.style.top=e.clientY-40+"px";
+  document.body.appendChild(kalp);
+  setTimeout(()=>kalp.remove(),1000);
+}
+
+function sayacGuncelle(){
+  const baslangic=new Date("2025-12-19T00:00:00");
+  const gun=Math.floor((new Date()-baslangic)/(1000*60*60*24));
+  document.getElementById("sayac").innerText="💍 "+gun+" gündür birlikteyiz 💖";
+}
+setInterval(sayacGuncelle,1000);
+sayacGuncelle();
+
+function romantikMesaj(){
+  const sozler=[
+    "Sen benim en güzel tesadüfümsün 💞",
+    "Kalbim sadece senin için atıyor 💖",
+    "İyi ki varsın 💌",
+    "Bir ömür yetmez seni sevmeye 🥹"
+  ];
+  document.getElementById("romantikSoz").innerText=
+  sozler[Math.floor(Math.random()*sozler.length)];
+}
+setInterval(romantikMesaj,10000);
+
+function nabizEkle(){
+  const nabiz=document.createElement("p");
+  nabiz.innerText="💓 Kalbim senin için atıyor 💓";
+  nabiz.style.animation="pulse 1s infinite";
+  site.appendChild(nabiz);
+}
+
+function siirYaz(){
+  const alan=document.getElementById("siir");
+  alan.style.opacity="1";
+  alan.innerHTML="Sen gülünce dünya güzelleşiyor...<br>Kalbim senin adını fısıldıyor...<br>Birlikte her şey daha anlamlı 💖";
+}
+
+function mektupGoster(){
+  const alan=document.getElementById("mektup");
+  alan.style.opacity="1";
+  alan.innerHTML="Sevgilim 💖<br>Hayatıma girdiğin günden beri her şey daha güzel.";
+}
+
+setInterval(()=>{
+  const kalp=document.createElement("div");
+  kalp.className="heart";
+  kalp.innerHTML="🤍";
+  kalp.style.left=Math.random()*100+"vw";
+  kalp.style.fontSize=Math.random()*20+15+"px";
+  document.body.appendChild(kalp);
+  setTimeout(()=>kalp.remove(),6000);
+},600);
+
+</script>
+
+</body>
+</html>
